@@ -1,0 +1,33 @@
+{
+  "fps": 30,
+  "seams": [
+    {
+      "id": "html→timeline",
+      "cut": 4.5,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#hero-1", "axis": "x", "dir": -1 },
+      "entry": { "selector": "#hero-2", "axis": "x", "dir": -1 }
+    },
+    {
+      "id": "timeline→frames",
+      "cut": 9,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#hero-2", "axis": "x", "dir": -1 },
+      "entry": { "selector": "#hero-3", "axis": "x", "dir": -1 }
+    },
+    {
+      "id": "frames→determinism",
+      "cut": 13.5,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#hero-3", "axis": "x", "dir": -1 },
+      "entry": { "selector": "#hero-4", "axis": "x", "dir": -1 }
+    },
+    {
+      "id": "determinism→payoff",
+      "cut": 18.5,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#hero-4", "axis": "x", "dir": -1 },
+      "entry": { "selector": "#hero-5", "axis": "x", "dir": -1 }
+    }
+  ]
+}
