@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap-3.14.2.min.js"></script>
+    <style>
+      :root {
+        --ground: #2457ff;
+        --paper: #f7f4e8;
+        --ink: #10131f;
+        --accent: #ffda18;
+        --font-display: "Archivo Black", "Arial Black", sans-serif;
+        --font-mono: "IBM Plex Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        font-family: var(--font-display);
+        background: var(--ground);
+        color: var(--paper);
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      .scene-hero { position: absolute; inset: 0; }
+      .grid {
+        position: absolute;
+        inset: 0;
+        opacity: 0.16;
+        background-image:
+          linear-gradient(var(--paper) 2px, transparent 2px),
+          linear-gradient(90deg, var(--paper) 2px, transparent 2px);
+        background-size: 96px 96px;
+      }
+      .kicker {
+        position: absolute;
+        left: 120px;
+        top: 330px;
+        font-family: var(--font-mono);
+        font-size: 36px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .title {
+        position: absolute;
+        left: 120px;
+        right: 120px;
+        top: 430px;
+        font-size: 142px;
+        line-height: 0.88;
+        letter-spacing: -0.065em;
+        text-transform: uppercase;
+        will-change: transform, opacity;
+      }
+      .accent { color: var(--accent); }
+      .code-line {
+        position: absolute;
+        left: 120px;
+        right: 120px;
+        top: 1130px;
+        padding: 42px 46px;
+        border: 5px solid var(--ink);
+        border-radius: 18px;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 44px;
+        line-height: 1.25;
+        box-shadow: 18px 18px 0 var(--accent);
+      }
+      .timeline {
+        position: absolute;
+        left: 120px;
+        right: 120px;
+        top: 820px;
+        height: 220px;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100px;
+        height: 10px;
+        background: var(--paper);
+      }
+      .marker {
+        position: absolute;
+        top: 62px;
+        width: 86px;
+        height: 86px;
+        border: 8px solid var(--paper);
+        border-radius: 50%;
+        background: var(--ground);
+      }
+      .marker.one { left: 16px; }
+      .marker.two { left: 318px; }
+      .marker.three { left: 620px; }
+      .marker.four { right: 16px; }
+      .playhead {
+        position: absolute;
+        left: 14px;
+        top: 42px;
+        width: 12px;
+        height: 150px;
+        background: var(--accent);
+        box-shadow: 0 0 0 4px var(--ink);
+        transform-origin: top;
+      }
+      .frame-card {
+        position: absolute;
+        left: 120px;
+        right: 120px;
+        top: 430px;
+        height: 760px;
+        border: 7px solid var(--ink);
+        border-radius: 28px;
+        background: var(--paper);
+        color: var(--ink);
+        box-shadow: 24px 24px 0 var(--accent);
+      }
+      .frame-card .big {
+        position: absolute;
+        left: 56px;
+        top: 84px;
+        font-size: 210px;
+        line-height: 0.82;
+        letter-spacing: -0.08em;
+      }
+      .frame-card .detail {
+        position: absolute;
+        left: 56px;
+        bottom: 48px;
+        font-family: var(--font-mono);
+        font-size: 40px;
+        line-height: 1.15;
+      }
+      .end-title {
+        position: absolute;
+        left: 120px;
+        right: 120px;
+        top: 560px;
+        font-size: 92px;
+        line-height: 0.92;
+        letter-spacing: -0.055em;
+        text-transform: uppercase;
+      }
+      .end-arrow {
+        position: absolute;
+        left: 120px;
+        right: 120px;
+        top: 1120px;
+        height: 180px;
+        border-bottom: 12px solid var(--accent);
+        font-family: var(--font-mono);
+        font-size: 52px;
+        line-height: 1;
+      }
+      .brand {
+        position: absolute;
+        left: 120px;
+        bottom: 900px;
+        font-size: 48px;
+        letter-spacing: -0.04em;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="24"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="scene-1" class="clip" data-start="0" data-duration="4.5" data-track-index="0">
+        <div id="hero-1" class="scene-hero">
+          <div class="grid"></div>
+          <p class="kicker">A video made of code</p>
+          <h1 class="title">HTML<br /><span class="accent">can ship</span><br />video</h1>
+          <div class="code-line">&lt;div id=&quot;video&quot;&gt;</div>
+        </div>
+      </div>
+
+      <div id="scene-2" class="clip" data-start="4.5" data-duration="4.5" data-track-index="1">
+        <div id="hero-2" class="scene-hero">
+          <div class="grid"></div>
+          <p class="kicker">One source of truth</p>
+          <h2 class="title" style="font-size:112px">PAUSED<br />TIMELINE</h2>
+          <div class="timeline" aria-label="Paused timeline">
+            <div class="marker one"></div>
+            <div class="marker two"></div>
+            <div class="marker three"></div>
+            <div class="marker four"></div>
+            <div class="playhead"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="scene-3" class="clip" data-start="9" data-duration="4.5" data-track-index="2">
+        <div id="hero-3" class="scene-hero" data-hold="true">
+          <div class="grid"></div>
+          <p class="kicker">The CLI seeks it</p>
+          <div class="frame-card">
+            <div class="big">30<br />FPS</div>
+            <p class="detail">seek(frame)<br />render(frame)<br />repeat</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="scene-4" class="clip" data-start="13.5" data-duration="5" data-track-index="3">
+        <div id="hero-4" class="scene-hero" data-hold="true">
+          <div class="grid"></div>
+          <p class="kicker">No capture guessing</p>
+          <h2 class="title" style="font-size:112px;top:470px">SAME<br /><span class="accent">INPUT</span><br />SAME FRAME</h2>
+          <div class="code-line" style="top:1120px">tl.seek(0180)</div>
+        </div>
+      </div>
+
+      <div id="scene-5" class="clip" data-start="18.5" data-duration="5.5" data-track-index="4">
+        <div id="hero-5" class="scene-hero">
+          <div class="grid"></div>
+          <p class="kicker">HyperFrames</p>
+          <h2 class="end-title">WRITE HTML<br /><span class="accent">RENDER VIDEO</span></h2>
+          <div class="end-arrow">HTML <span class="accent">→</span> MP4</div>
+          <p class="brand">hyperframes.heygen.com</p>
+        </div>
+      </div>
+      <audio
+        id="bed"
+        class="clip"
+        src="assets/bed.wav"
+        data-start="0"
+        data-duration="24"
+        data-volume="0.18"
+        data-track-index="5"
+      ></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#scene-1 .title", { x: 260, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: "back.out(1.35)" }, 0.15);
+      tl.fromTo("#scene-1 .code-line", { y: 180, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power4.out" }, 0.55);
+      tl.fromTo("#scene-2 .title", { x: 260, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "power4.out" }, 4.65);
+      tl.fromTo("#scene-2 .playhead", { scaleY: 0.2 }, { scaleY: 1, duration: 2.4, ease: "power2.out" }, 5.05);
+      tl.fromTo("#scene-2 .marker", { scale: 0.75, opacity: 0.5 }, { scale: 1, opacity: 1, duration: 0.45, stagger: 0.12, ease: "back.out(1.5)" }, 5.2);
+      tl.fromTo("#scene-3 .frame-card", { y: 250, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: "power4.out" }, 9.15);
+      tl.fromTo("#scene-3 .big", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.25)" }, 9.45);
+      tl.fromTo("#scene-4 .title", { x: 260, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "power4.out" }, 13.65);
+      tl.fromTo("#scene-4 .code-line", { y: 160, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power4.out" }, 14.2);
+      tl.fromTo("#scene-5 .end-title", { y: 180, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "back.out(1.25)" }, 18.65);
+      tl.fromTo("#scene-5 .end-arrow", { scaleX: 0.25, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.65, ease: "power4.out" }, 19.25);
+      tl.fromTo("#scene-5 .brand", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power4.out" }, 20.1);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+
+      // <seams:auto> — generated by seam-stamp.mjs from ledger.json; do not hand-edit.
+      // Regenerate: node <motion-doctrine>/scripts/seam-stamp.mjs --ledger ledger.json --write index.html
+      gsap.set("#hero-1", { autoAlpha: 1, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set(["#hero-2","#hero-3","#hero-4","#hero-5"], { autoAlpha: 0, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      
+      // SEAM — html→timeline : cut-the-curve LEFT (cut @4.5)
+      tl.to("#hero-1", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 4.16);
+      tl.set("#hero-1", { autoAlpha: 0 }, 4.5);
+      tl.fromTo("#hero-2", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 4.5);
+      
+      // SEAM — timeline→frames : cut-the-curve LEFT (cut @9)
+      tl.to("#hero-2", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 8.66);
+      tl.set("#hero-2", { autoAlpha: 0 }, 9);
+      tl.fromTo("#hero-3", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 9);
+      
+      // SEAM — frames→determinism : cut-the-curve LEFT (cut @13.5)
+      tl.to("#hero-3", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 13.16);
+      tl.set("#hero-3", { autoAlpha: 0 }, 13.5);
+      tl.fromTo("#hero-4", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 13.5);
+      
+      // SEAM — determinism→payoff : cut-the-curve LEFT (cut @18.5)
+      tl.to("#hero-4", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 18.16);
+      tl.set("#hero-4", { autoAlpha: 0 }, 18.5);
+      tl.fromTo("#hero-5", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 18.5);
+      
+      // </seams:auto>
+    </script>
+  </body>
+</html>
